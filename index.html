@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CIRS® Store · Venta de Equipos Informáticos</title>
+
+  <!-- [AQUÍ TU FAVICON] Cambia "favicon.ico" por el nombre de tu ícono -->
+  <link rel="icon" type="image/png" href="Img/favicon-32x32.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5 & Materialize CSS (para la sección de demostración de frameworks) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" />
+
+  <!-- Tu hoja de estilos principal al final para preservar el diseño de la tienda -->
+  <link rel="stylesheet" href="Css/style.css" />
+</head>
+<body>
+
+  <!-- CABECERA PRINCIPAL (ESTILO REFERENCIA MEJORADO) -->
+  <header class="top-banner" id="inicio">
+    <div class="container banner-inner">
+      <div class="banner-brand">
+        <span class="intel-tag">Cris<span>®</span></span>
+        <div>
+          <span class="banner-kicker">TIENDA OFICIAL DE HARDWARE & CÓMPUTO</span>
+          <h1>Venta de Equipos Informáticos</h1>
+        </div>
+      </div>
+      <div class="cart-pill" id="cartCounter">
+        Carrito: <strong>0</strong> equipos
+      </div>
+    </div>
+  </header>
+
+  <!-- MENÚ INTERACTIVO DE NAVEGACIÓN -->
+  <nav class="main-nav" id="mainNav">
+    <div class="container nav-inner">
+      <div class="nav-menu" id="navMenu">
+        <button class="nav-tab active" data-section="inicio">Inicio</button>
+        <button class="nav-tab" data-section="productos">Productos</button>
+        <button class="nav-tab" data-section="galeria">Galería</button>
+        <button class="nav-tab" data-section="frameworks">Frameworks CSS</button>
+        <button class="nav-tab" data-section="contacto">Contacto</button>
+      </div>
+
+      <button class="mobile-btn" id="mobileBtn" aria-label="Menú">☰ Menú</button>
+    </div>
+  </nav>
+
+  <!-- SECCIÓN: INICIO -->
+  <section class="section hero-section" id="sec-inicio">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="mono-badge">EDICIÓN ELECTIVA I · DISEÑO Y DESARROLLO</span>
+        <h2>Equipos Informáticos de Alto Rendimiento</h2>
+        <p>
+          Catálogo de laptops, PCs de escritorio, workstations y servidores listos para entrega. Explora especificaciones técnicas, filtra por categoría y simula tu cotización de compra.
+        </p>
+        <div class="hero-btns">
+          <button class="btn btn-primary" id="goProductosBtn">Ver Catálogo de Equipos</button>
+          <button class="btn btn-secondary" id="goGaleriaBtn">Explorar Galería</button>
+          <button class="btn btn-secondary" id="goFrameworksBtn">Demo Bootstrap y Materialize</button>
+        </div>
+      </div>
+
+      <!-- [IMAGEN PRINCIPAL DEL HERO] -->
+      <div class="hero-media-box">
+        <div class="img-frame hero-frame">
+          <img src="img/hero.jfif" alt="Equipos Informáticos" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="img-fallback">
+            <span class="mono-code">[img/hero-equipos.jpg]</span>
+            <p>Coloca aquí tu imagen principal de equipos informáticos</p>
+          </div>
+        </div>
+        <div class="frame-footer">
+          <span class="mono-code">GARANTÍA 24 MESES</span>
+          <span>Stock Verificado</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN: PRODUCTOS (VENTA DE EQUIPOS INFORMÁTICOS) -->
+  <section class="section section-alt" id="sec-productos">
+    <div class="container">
+      <div class="sec-head">
+        <span class="mono-code blue-text">CATÁLOGO DE VENTAS</span>
+        <h2>Equipos Disponibles</h2>
+        <p>Filtra por tipo de equipo, busca por modelo o procesador y agrega equipos a tu carrito de cotización.</p>
+      </div>
+
+      <!-- CONTROLES INTERACTIVOS DE FILTRO Y BÚSQUEDA -->
+      <div class="toolbar">
+        <div class="cat-buttons" id="catButtons">
+          <button class="cat-btn active" data-cat="todos">Todos</button>
+          <button class="cat-btn" data-cat="laptop">Laptops</button>
+          <button class="cat-btn" data-cat="desktop">PC Escritorio</button>
+          <button class="cat-btn" data-cat="workstation">Workstations</button>
+          <button class="cat-btn" data-cat="accesorios">Monitores y Periféricos</button>
+        </div>
+
+        <input type="text" id="productSearch" class="search-box" placeholder="Buscar equipo, CPU o RAM..." />
+      </div>
+
+      <!-- CUADRÍCULA DE PRODUCTOS -->
+      <div class="products-grid" id="productsGrid">
+        <!-- Generado dinámicamente en script.js -->
+      </div>
+
+      <!-- RESUMEN DE CARRITO / COTIZACIÓN -->
+      <div class="cart-summary-box" id="cartBox">
+        <div class="cart-info">
+          <h3>Resumen de Cotización / Compra</h3>
+          <p id="cartItemsList">Aún no has agregado equipos a tu lista.</p>
+        </div>
+        <div class="cart-total-area">
+          <span class="mono-code">TOTAL ESTIMADO</span>
+          <strong id="cartTotal">$0 COP</strong>
+          <button class="btn btn-primary" id="checkoutBtn">Generar Pedido</button>
+        </div>
+      </div>
+      <p class="order-msg" id="orderMsg"></p>
+    </div>
+  </section>
+
+  <!-- SECCIÓN: GALERÍA CON CARRUSEL DESLIZANTE -->
+  <section class="section section-navy" id="sec-galeria">
+    <div class="container">
+      <div class="sec-head white">
+        <span class="mono-code cyan-text">EXHIBICIÓN VISUAL</span>
+        <h2>Galería de Equipos y Componentes</h2>
+        <p>Las imágenes se deslizan automáticamente o puedes navegar con las flechas.</p>
+      </div>
+
+      <div class="slider-wrapper">
+        <button class="slider-arrow prev" id="prevSlide" aria-label="Anterior">&#10094;</button>
+
+        <div class="slider-track" id="sliderTrack">
+          <!-- SLIDE 1 -->
+          <article class="slide-item">
+            <div class="img-frame slide-frame">
+              <img src="Img/pc.jfif" alt="Laptop Gamer y Trabajo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="img-fallback">
+                <span class="mono-code">[Img/gal-laptop-pro.jpg]</span>
+                <p>Foto de Laptop</p>
+              </div>
+            </div>
+            <div class="slide-caption">
+              <span class="mono-code">01 / 03 · PORTÁTILES</span>
+              <h3>Ultrabooks y Laptops de Alto Rendimiento</h3>
+            </div>
+          </article>
+
+          <!-- SLIDE 2 -->
+          <article class="slide-item">
+            <div class="img-frame slide-frame">
+              <img src="Img/Programacion.jfif" alt="Torre PC de Escritorio" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="img-fallback">
+                <span class="mono-code">[Img/gal-torre-pc.jpg]</span>
+                <p>Foto de PC de Escritorio</p>
+              </div>
+            </div>
+            <div class="slide-caption">
+              <span class="mono-code">02 / 03 · ESCRITORIO</span>
+              <h3>Torres ATX y Workstations Intel® Core™</h3>
+            </div>
+          </article>
+
+          <!-- SLIDE 3 -->
+          <article class="slide-item">
+            <div class="img-frame slide-frame">
+              <img src="Img/Tarjeta.png" alt="Monitor y Periféricos" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="img-fallback">
+                <span class="mono-code">[Img/gal-monitor-4k.jpg]</span>
+                <p>Foto de Monitor / Periféricos</p>
+              </div>
+            </div>
+            <div class="slide-caption">
+              <span class="mono-code">03 / 03 · VISUALIZACIÓN</span>
+              <h3>Monitores IPS y Periféricos Profesionales</h3>
+            </div>
+          </article>
+        </div>
+
+        <button class="slider-arrow next" id="nextSlide" aria-label="Siguiente">&#10095;</button>
+      </div>
+
+      <!-- PUNTOS INDICADORES -->
+      <div class="slider-dots" id="sliderDots">
+        <button class="dot active" data-index="0" aria-label="Slide 1"></button>
+        <button class="dot" data-index="1" aria-label="Slide 2"></button>
+        <button class="dot" data-index="2" aria-label="Slide 3"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN: FRAMEWORKS CSS (EXPOSICIÓN LENGUAJE DE PROGRAMACIÓN IV) -->
+  <section class="section section-alt" id="sec-frameworks">
+    <div class="container">
+      <div class="sec-head">
+        <span class="mono-code blue-text">LENGUAJE DE PROGRAMACIÓN IV · DEMOSTRACIÓN PRÁCTICA</span>
+        <h2>Bootstrap 5 &amp; Materialize CSS</h2>
+        <p>
+          Sitios oficiales: <strong>getbootstrap.com</strong> y <strong>materializecss.com</strong>.
+          Selecciona un framework para probar sus ejemplos interactivos de forma aislada.
+        </p>
+      </div>
+
+      <div class="fw-switcher" id="fwSwitcher">
+        <button type="button" class="fw-switch-btn active" data-fw="bootstrap">Bootstrap 5 (getbootstrap.com)</button>
+        <button type="button" class="fw-switch-btn" data-fw="materialize">Materialize CSS (materializecss.com)</button>
+      </div>
+
+      <!-- DEMO 1: BOOTSTRAP 5 -->
+      <div class="fw-panel active fw-demo-scope" id="panel-bootstrap">
+        <div class="fw-meta-bar">
+          <div>
+            <h3>Bootstrap v5.3 · Estándar de la Industria</h3>
+            <p>Creado por Twitter (2011), sin dependencia de jQuery, enfoque mobile-first y componentes listos por clases y <code>data-bs-*</code>.</p>
+          </div>
+          <a href="https://getbootstrap.com" target="_blank" rel="noopener noreferrer" class="fw-ext-link">
+            Sitio oficial: getbootstrap.com ↗
+          </a>
+        </div>
+
+        <div class="row g-4">
+          <!-- Ejemplo básico 1 Bootstrap -->
+          <div class="col-md-6">
+            <div class="card shadow-sm h-100">
+              <div class="card-body">
+                <span class="badge text-bg-primary mb-2">Ejemplo 1 · Botones y Alerta</span>
+                <h4 class="card-title h5">Acciones Rápidas y Feedback</h4>
+                <p class="card-text text-secondary">
+                  Componentes estandarizados con utilidades de espaciado (<code>p-4</code>, <code>gap-2</code>) y estados visuales listos.
+                </p>
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                  <button type="button" class="btn btn-primary" id="bsGuardarBtn">Guardar</button>
+                  <button type="button" class="btn btn-outline-secondary" id="bsEnviarBtn">Enviar</button>
+                </div>
+                <div class="alert alert-info py-2 px-3 mb-0 small" id="bsAlertBox" role="alert">
+                  Listo para probar en vivo en el navegador.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ejemplo básico 2 Bootstrap -->
+          <div class="col-md-6">
+            <div class="card shadow-sm h-100">
+              <div class="card-body">
+                <span class="badge text-bg-dark mb-2">Ejemplo 2 · Tarjeta y Modal</span>
+                <h4 class="card-title h5">Ventana Emergente Interactiva</h4>
+                <p class="card-text text-secondary">
+                  Abre un modal responsivo usando atributos HTML <code>data-bs-toggle="modal"</code> y <code>data-bs-target="#bsDemoModal"</code>.
+                </p>
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#bsDemoModal">
+                  Abrir Ventana Modal
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal Bootstrap -->
+        <div class="modal fade" id="bsDemoModal" tabindex="-1" aria-labelledby="bsDemoModalLabel" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="bsDemoModalLabel">Modal con Bootstrap 5</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+              </div>
+              <div class="modal-body">
+                Demostración en vivo de un modal de <strong>Bootstrap 5</strong> (<code>getbootstrap.com</code>) integrado dentro de CIRS® Store.
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DEMO 2: MATERIALIZE CSS -->
+      <div class="fw-panel fw-demo-scope" id="panel-materialize">
+        <div class="fw-meta-bar">
+          <div>
+            <h3>Materialize CSS · Estética Material Design</h3>
+            <p>Basado en guías visuales de Google: elevación con sombras (<code>z-depth-*</code>) y animación tipo onda (<code>waves-effect</code>).</p>
+          </div>
+          <a href="https://materializecss.com" target="_blank" rel="noopener noreferrer" class="fw-ext-link">
+            Sitio oficial: materializecss.com ↗
+          </a>
+        </div>
+
+        <div class="row">
+          <!-- Ejemplo básico 1 Materialize -->
+          <div class="col s12 m6">
+            <div class="card z-depth-2">
+              <div class="card-content">
+                <span class="card-title">Ejemplo 1 · Botones Waves (Ripple)</span>
+                <p class="grey-text text-darken-1">
+                  Usa <code>waves-effect waves-light btn</code> para activar el efecto de onda al hacer clic o tocar en pantalla.
+                </p>
+              </div>
+              <div class="card-action">
+                <a href="#!" class="waves-effect waves-light btn teal" id="mzActionBtn">
+                  <i class="material-icons left">send</i>Enviar
+                </a>
+                <span class="teal-text text-darken-2" id="mzWaveStatus" style="margin-left: 12px; font-weight: 600;"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ejemplo básico 2 Materialize -->
+          <div class="col s12 m6">
+            <div class="card z-depth-2">
+              <div class="card-content">
+                <span class="card-title">Ejemplo 2 · Tarjeta con Elevación</span>
+                <p class="grey-text text-darken-1">
+                  Demuestra la jerarquía espacial mediante sombras (<code>z-depth-3</code>) y componentes listos de Material Design.
+                </p>
+              </div>
+              <div class="card-action">
+                <a href="#!" class="waves-effect btn-flat teal-text modal-trigger" data-target="mzDemoModal">
+                  Abrir Modal Materialize
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal Materialize -->
+        <div id="mzDemoModal" class="modal">
+          <div class="modal-content">
+            <h4>Modal con Materialize CSS</h4>
+            <p>Demostración en vivo con estética Material Design (<code>materializecss.com</code>).</p>
+          </div>
+          <div class="modal-footer">
+            <a href="#!" class="modal-close waves-effect waves-green btn-flat">Cerrar</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN: CONTACTO -->
+  <section class="section section-alt" id="sec-contacto">
+    <div class="container contact-grid">
+      <div>
+        <span class="mono-code blue-text">ATENCIÓN COMERCIAL</span>
+        <h2>Contacto y Ventas</h2>
+        <p>Solicita disponibilidad, precios por volumen o asesoría técnica para elegir tu próximo equipo informático.</p>
+        <div class="contact-meta">
+          <div class="meta-card">
+            <strong>Punto de Atención</strong>
+            <span>Ventas de Equipos Informáticos · Quibdó, Chocó</span>
+          </div>
+          <div class="meta-card">
+            <strong>Correo de Ventas</strong>
+            <span>ventas@intelstore-hardware.edu.co</span>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-box" id="contactForm">
+        <h3>Solicitar Información</h3>
+        <div class="field">
+          <label for="cliNombre">Nombre</label>
+          <input type="text" id="cliNombre" required placeholder="Tu nombre completo" />
+        </div>
+        <div class="field">
+          <label for="cliCorreo">Correo electrónico</label>
+          <input type="email" id="cliCorreo" required placeholder="correo@ejemplo.com" />
+        </div>
+        <div class="field">
+          <label for="cliMensaje">Equipo o consulta</label>
+          <textarea id="cliMensaje" rows="3" required placeholder="¿Qué equipo te interesa?"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary full">Enviar Solicitud</button>
+        <p class="form-status" id="formStatus"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- PIE DE PÁGINA (ESTILO REFERENCIA CON IDENTIDAD INTEL) -->
+  <footer class="bottom-footer">
+    <div class="container footer-flex">
+      <span>© Venta de Equipos Informáticos · Intel® Style</span>
+      <span class="mono-code">HTML5 · CSS3 · JAVASCRIPT · BOOTSTRAP 5 · MATERIALIZE CSS</span>
+    </div>
+  </footer>
+
+  <!-- Scripts de Bootstrap 5 y Materialize CSS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+  <script src="Js/app.js"></script>
+</body>
+</html>
